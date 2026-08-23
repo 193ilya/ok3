@@ -1,0 +1,37 @@
+ssh u82259@kubsu-dev.ru -p 58258
+
+USE u82259;
+
+-- 1. Таблица заявок (сущность)
+CREATE TABLE application (
+    id INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+    full_name VARCHAR(150) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    birthdate DATE NOT NULL,
+    gender ENUM('male', 'female', 'other') NOT NULL,
+    bio TEXT DEFAULT NULL,
+    contract_accepted TINYINT(1) NOT NULL DEFAULT 0,
+    PRIMARY KEY (id)
+);
+
+-- 2. Справочник языков программирования (сущность)
+CREATE TABLE programming_language (
+    id INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+    name VARCHAR(50) NOT NULL UNIQUE,
+    PRIMARY KEY (id)
+);
+
+-- Заполняем справочник (id будут от 1 до 12)
+INSERT INTO programming_language (name) VALUES 
+('Pascal'), ('C'), ('C++'), ('JavaScript'), ('PHP'), ('Python'), 
+('Java'), ('Haskel'), ('Clojure'), ('Prolog'), ('Scala'), ('Go');
+
+-- 3. Таблица связи (Один ко Многим / Многие ко Многим)
+CREATE TABLE application_language (
+    application_id INT(10) UNSIGNED NOT NULL,
+    language_id INT(10) UNSIGNED NOT NULL,
+    PRIMARY KEY (application_id, language_id),
+    FOREIGN KEY (application_id) REFERENCES application(id) ON DELETE CASCADE,
+    FOREIGN KEY (language_id) REFERENCES programming_language(id) ON DELETE CASCADE
+);
